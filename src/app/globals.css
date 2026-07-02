@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f7f5f0;
+  --paper-raised: #fffefb;
+  --ink: #1c1b19;
+  --ink-soft: #5c5950;
+  --line: #dedad0;
+
+  --easy: #2f7a4f;
+  --easy-soft: #e7f1ea;
+  --medium: #b8740a;
+  --medium-soft: #f5ebd9;
+  --hard: #b4452f;
+  --hard-soft: #f5e3df;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+
+  --color-easy: var(--easy);
+  --color-easy-soft: var(--easy-soft);
+  --color-medium: var(--medium);
+  --color-medium-soft: var(--medium-soft);
+  --color-hard: var(--hard);
+  --color-hard-soft: var(--hard-soft);
+
+  --font-display: var(--font-mono-display);
+  --font-body: var(--font-body-sans);
+}
+
+* {
+  border-color: var(--line);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Visible keyboard focus everywhere — accessibility floor from the
+   frontend-design skill, not optional polish. */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
